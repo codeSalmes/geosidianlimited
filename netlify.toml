@@ -1,0 +1,57 @@
+[build]
+  command = ""
+  publish = "GEOSIDIAN-SIT"
+  environment = { NODE_ENV = "production" }
+
+# Security Headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Prevent MIME type sniffing
+    X-Content-Type-Options = "nosniff"
+    
+    # Prevent clickjacking
+    X-Frame-Options = "SAMEORIGIN"
+    
+    # Enable XSS protection
+    X-XSS-Protection = "1; mode=block"
+    
+    # Control what information is shared
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    
+    # Disable unwanted browser features
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+# HTML files - Content Security Policy
+[[headers]]
+  for = "*.html"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https:"
+
+# JavaScript files - Strict MIME type
+[[headers]]
+  for = "*.js"
+  [headers.values]
+    Content-Type = "application/javascript; charset=utf-8"
+
+# CSS files
+[[headers]]
+  for = "*.css"
+  [headers.values]
+    Content-Type = "text/css; charset=utf-8"
+
+# Image files - Safe caching
+[[headers]]
+  for = "*.{jpg,jpeg,png,gif,svg,webp}"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Forms configuration
+[functions]
+  directory = "functions"
+
+# Redirect HTTP to HTTPS (Netlify handles this automatically)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

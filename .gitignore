@@ -1,0 +1,66 @@
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Local development
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/settings.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# Node/NPM
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Build & dist
+dist/
+build/
+*.egg-info/
+
+# Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.sublime-*
+.project
+
+# Security reports
+security_report.json
+
+# Temporary files
+*.tmp
+*.temp
+.tmp/
+
+# OS specific
+.DS_Store
+.AppleDouble
+.LSOverride
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+
+# CI/CD
+.github/workflows/secrets.yml
+
+# Local testing
+test_results/
+coverage/
